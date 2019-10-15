@@ -95,3 +95,11 @@ private function allowCartDownload()
    return $this->_scopeConfig->getValue('cartitems/general/allow_download', \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
 }
 ```
+We can now use this to throw an `AuthorizationException` exception if this option is switched off by adding the following to the top of our `getCartDownload` method.
+```
+if(! $this->allowCartDownload()){
+            throw new \Magento\Framework\Exception\AuthorizationException(__('Not Authorised - please contact your admin'));
+}
+```
+### Step 5.
+
