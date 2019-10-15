@@ -86,3 +86,6 @@ Create a config file in the existing module `etc/config.xml` and add the followi
     </default>
 </config>
 ```
+This will define the configuration entity for allowing our csv file to be downloaded.
+### Step 5.
+We need our method to know whether downloads are allowed, so we need to pass the config value into the class. To do this we need to inject the following through our constructor: `\Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig`
