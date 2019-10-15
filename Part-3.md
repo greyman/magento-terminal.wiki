@@ -102,7 +102,7 @@ if(! $this->allowCartDownload()){
 }
 ```
 ### Step 5.
-Finally so the admin can change the config setting we need to create a `etc/adminhtml/system.xml` file to define the UI selector dropdown under `Stores->Configuration`.
+Finally so the admin can change the config setting we need to create a `etc/adminhtml/system.xml` file to define the UI selector dropdown under `Stores -> Configuration`.
 Add the following content:
 ```
 <?xml version="1.0"?>
@@ -127,4 +127,5 @@ Add the following content:
     </system>
 </config>
 ```
+Flush the cache and the option will now be available under `Stores -> Configuration -> Terminal`
 
