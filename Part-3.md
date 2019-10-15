@@ -46,5 +46,43 @@ $filePath = $this->_directoryList->getPath(\Magento\Framework\App\Filesystem\Dir
             . "/" . $fileName; //The path
 ```
 ### Step 4.
-Next we need to process the items in the basket into a CSV file. We can use `$this->_totals->getItems()` to return our current items, so we need to pass this into our CSV processor along with some delimiter and enclosure options as well as the storage path we defined earlier.
+To process the items in the basket into a CSV file we can use `$this->_totals->getItems()` to return our current items. We then pass this into our CSV processor along with some delimiter and enclosure options as well as the storage path we defined earlier. To do this add the following to our method:
+```
+$this->_csvProcessor
+     ->setDelimiter(';')
+     ->setEnclosure('"')
+     ->saveData(
+         $filePath,
+         $this->_totals->getItems()
+      );
+```
+### Step 5.
+Once the file has been saved to the server we need to output it to the user. This is achieved for returning the following as an octet-stream.
+```
+return $this->_fileFactory->create(
+            $fileName,
+            [
+                'type' => "filename",
+                'value' => $fileName,
+                'rm' => true,
+            ],
+            \Magento\Framework\App\Filesystem\DirectoryList::VAR_DIR,
+            'application/octet-stream'
+        );
+```
+This completes the functionality, however we now need to be able to switch this feature "on" and "off" in the Magento Admin panel.
 
+### Step 5.
+Create a config file in the existing module `etc/config.xml` and add the following content.
+```
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <cartitems>
+            <allow_csv_download>
+                <enabled>0</enabled>
+            </allow_csv_download>
+        </cartitems>
+    </default>
+</config>
+```
