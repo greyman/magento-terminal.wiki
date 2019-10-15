@@ -98,8 +98,33 @@ private function allowCartDownload()
 We can now use this to throw an `AuthorizationException` exception if this option is switched off by adding the following to the top of our `getCartDownload` method.
 ```
 if(! $this->allowCartDownload()){
-            throw new \Magento\Framework\Exception\AuthorizationException(__('Not Authorised - please contact your admin'));
+    throw new \Magento\Framework\Exception\AuthorizationException(__('Not Authorised - please contact your admin'));
 }
 ```
 ### Step 5.
+Finally so the admin can change the config setting we need to create a `etc/adminhtml/system.xml` file to define the UI selector dropdown under `Stores->Configuration`.
+Add the following content:
+```
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="Terminal" translate="label" sortOrder="10">
+            <label>Terminal</label>
+        </tab>
+        <section id="cartitems" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Cart Item download</label>
+            <tab>Terminal</tab>
+            <resource>RichardGrey_CheckoutTerminal::checkout_terminal_config</resource>
+            <group id="api" translate="label" type="text" sortOrder="0" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>CSV Download</label>
+                <field id="allow_csv_download" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Allow customer to download CSV</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
+```
 
