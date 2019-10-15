@@ -45,4 +45,6 @@ $fileName = 'basket_items.csv'; //The filename
 $filePath = $this->_directoryList->getPath(\Magento\Framework\App\Filesystem\DirectoryList::VAR_DIR)
             . "/" . $fileName; //The path
 ```
+### Step 4.
+Next we need to process the items in the basket into a CSV file. We can use `$this->_totals->getItems()` to return our current items, so we need to pass this into our CSV processor along with some delimiter and enclosure options as well as the storage path we defined earlier.
 
