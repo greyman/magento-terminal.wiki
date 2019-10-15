@@ -88,4 +88,10 @@ Create a config file in the existing module `etc/config.xml` and add the followi
 ```
 This will define the configuration entity for allowing our csv file to be downloaded.
 ### Step 5.
-We need our method to know whether downloads are allowed, so we need to pass the config value into the class. To do this we need to inject the following through our constructor: `\Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig`
+We need our method to know whether downloads are allowed, so we need to pass the config value into the class. To do this we need to inject the following through our constructor: `\Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig` and assign it to the $_scopeConfig property. We can then use this to create a private method which we can use to define if CSV downloads are allowed.
+```
+private function allowCartDownload()
+{
+   return $this->_scopeConfig->getValue('cartitems/general/allow_download', \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
+}
+```
