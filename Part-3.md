@@ -11,7 +11,7 @@ In the existing Terminal class `RichardGrey\CheckoutTerminal\Model\Terminal` cre
 To create, store and manipulate our CSV file, we need to make use of the following dependencies:
 `\Magento\Framework\App\Response\Http\FileFactory,
  \Magento\Framework\File\Csv,
- \Magento\Framework\App\Filesystem\DirectoryList` These can be injected in through our constructor and assigned to some local properties.
+ \Magento\Framework\App\Filesystem\DirectoryList` These can be injected in through our constructor and assigned to their respective local properties.
 ``` private $_pricingRepository;
     private $_fileFactory;
     private $_csvProcessor;
@@ -37,8 +37,12 @@ To create, store and manipulate our CSV file, we need to make use of the followi
 ```
 
 ### Step 3.
-Next we need to define where to store the file and its name. The most practical place to store the file will be in the /var directory, so we need to define its location on the server. To do this we can make use of Magento's `\Magento\Framework\App\Filesystem\DirectoryList` class to give us the correct path. This will need to be injected into our Terminal class so we can call the so Add the following to the new method:
-`$fileName = 'basket_items.csv';
- $filePath = $this->_directoryList->getPath(\Magento\Framework\App\Filesystem\DirectoryList::VAR_DIR)
-            . "/" . $fileName;`
+Next we need to define where to store the file and its name. The most practical place to store the file will be in the /var directory, so we need to define its location on the server. To do this we can make use the  `\Magento\Framework\App\Filesystem\DirectoryList` dependency which we have to give us the correct path to /var.
+
+To do this add the following to our new method: 
+```
+$fileName = 'basket_items.csv'; //The filename
+$filePath = $this->_directoryList->getPath(\Magento\Framework\App\Filesystem\DirectoryList::VAR_DIR)
+            . "/" . $fileName; //The path
+```
 
